@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Airport Ground Operations Simulator — a 3D airport ramp logistics simulation game." />
+  <title>Airport Ground Operations Simulator</title>
+</head>
+<body>
+  <div id="app">
+    <canvas id="gl"></canvas>
+    <div id="labels"></div>
+    <div id="fx-layer"></div>
+
+    <!-- HUD -->
+    <header id="topbar" class="hud hidden">
+      <div class="tb-group tb-scenario"><span id="hud-scenario">—</span></div>
+      <div class="tb-group"><span class="tb-icon">💰</span><span id="hud-money">$0</span></div>
+      <div class="tb-group"><span class="tb-icon">⭐</span><span id="hud-rep">0</span></div>
+      <div class="tb-group"><span class="tb-icon">🕑</span><span id="hud-time">00:00</span></div>
+      <div class="tb-group"><span class="tb-icon">🛫</span><span id="hud-flights">0/0</span></div>
+      <div class="tb-group"><span class="tb-icon">⏱</span><span id="hud-otp">100%</span></div>
+      <div class="tb-group tb-speeds">
+        <button class="tbtn" data-act="pause" id="btn-pause" title="Pause (Space)">⏸</button>
+        <button class="tbtn speed" data-act="speed" data-i="0" title="1x (1)">1x</button>
+        <button class="tbtn speed" data-act="speed" data-i="1" title="2x (2)">2x</button>
+        <button class="tbtn speed" data-act="speed" data-i="2" title="5x (3)">5x</button>
+        <button class="tbtn speed" data-act="speed" data-i="3" title="10x (4)">10x</button>
+      </div>
+      <div class="tb-group">
+        <button class="tbtn" data-act="heatmap" id="btn-heatmap" title="Cycle overlay (H)">🗺 off</button>
+        <button class="tbtn" data-act="open-upgrades" title="Upgrades">🛠</button>
+        <button class="tbtn" data-act="toggle-audio" id="btn-audio" title="Sound">🔊</button>
+        <button class="tbtn" data-act="quit-menu" title="Quit to menu">⏏</button>
+      </div>
+    </header>
+
+    <button id="toggle-left" class="hud hidden panel-toggle" data-act="toggle-left">☰ Ops</button>
+    <button id="toggle-right" class="hud hidden panel-toggle" data-act="toggle-right">ℹ Detail</button>
+
+    <aside id="left-panel" class="hud hidden">
+      <nav id="left-tabs">
+        <button class="tab active" data-tab="flights">Flights</button>
+        <button class="tab" data-tab="vehicles">Vehicles</button>
+        <button class="tab" data-tab="gates">Gates</button>
+        <button class="tab" data-tab="kpi">KPI</button>
+      </nav>
+      <div id="left-content"></div>
+      <div id="left-footer">
+        <button class="btn primary" data-act="auto-all">⚡ Auto-assign everything</button>
+      </div>
+    </aside>
+
+    <aside id="right-panel" class="hud hidden">
+      <div id="right-content"><p class="muted">Select an aircraft, vehicle, gate or depot.</p></div>
+    </aside>
+
+    <div id="alerts" class="hud hidden"></div>
+
+    <!-- Upgrades modal -->
+    <div id="modal-upgrades" class="modal hidden">
+      <div class="modal-card">
+        <header><h2>Upgrades &amp; Purchasing</h2><button class="btn" data-act="close-upgrades">✕</button></header>
+        <div id="upgrade-list"></div>
+      </div>
+    </div>
+
+    <!-- Screens -->
+    <div id="screen-menu" class="screen">
+      <div class="screen-card">
+        <h1>Airport Ground<br/>Operations Simulator</h1>
+        <p class="tagline">Gates. Tugs. Fuel trucks. Schedules. Every delay is earned.</p>
+        <button class="btn primary big" data-act="to-scenarios">▶ Start Operations</button>
+        <p class="hint">Drag to pan · wheel/pinch to zoom · right-drag to rotate · Space pauses · H cycles overlays</p>
+        <p class="hint" id="menu-progress"></p>
+      </div>
+    </div>
+
+    <div id="screen-scenarios" class="screen hidden">
+      <div class="screen-card wide">
+        <h2>Choose a Scenario</h2>
+        <div id="scenario-cards"></div>
+        <button class="btn" data-act="back-menu">← Back</button>
+      </div>
+    </div>
+
+    <div id="screen-report" class="screen hidden">
+      <div class="screen-card wide" id="report-card"></div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
